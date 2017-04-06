@@ -1,16 +1,17 @@
-
-	var curry = function(fn){
-		var _args = [];
-		return function(){
-			if(arguments.length ===0 ){
-				return fn.apply( this, __args );
-
-			}
-			[].push.apply( _args , arguments);
-			return arguments.callee
-		}
-
-	}
+	var multiply = (function () {  
+	    var product = 1;  
+	  
+	    return function(num) {  
+	        if(arguments.length == 0){  
+	            var result = product;  
+	            product = 1;  
+	            return result;  
+	        }  
+	  
+	        product *= num;  
+	        return arguments.callee;  
+	    }  
+	})();  
 
 //反柯立化 让任何对象拥有原生对象的方法  原生方法并不会检测上下文
 
